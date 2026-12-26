@@ -4,12 +4,11 @@ import tech.Marcel.data.DigitalSignature;
 import tech.Marcel.data.HealthCardID;
 import tech.Marcel.data.ProductID;
 import tech.Marcel.data.ePrescripCode;
-import tech.Marcel.exceptions.IncorrectParametersException;
-import tech.Marcel.exceptions.IncorrectTakingGuidelinesException;
-import tech.Marcel.exceptions.ProductAlreadyInPrescriptionException;
-import tech.Marcel.exceptions.ProductNotInPrescriptionException;
+import tech.Marcel.exceptions.*;
 
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 public class MedicalPrescription {
     private final HealthCardID cip; // the healthcard ID of the patient
@@ -19,9 +18,15 @@ public class MedicalPrescription {
     private Date prescDate; // the current date
     private Date endDate; // the ending date for the new treatment
     private DigitalSignature eSign; // the eSignature of the doctor
+    private final List<PrescriptionLine> line = new ArrayList<>();
 
     public MedicalPrescription (HealthCardID cip, int mSHn, String ill)
             throws IncorrectParametersException {
+
+        if(cip == null || mSHn <= 0 || ill == null || ill.isBlank()){
+            throw new IncorrectParametersException("Los parámetros de la prescripción médica no pueden ser nulos ni vacíos.");
+        }
+
         this.cip = cip;
         this.membShipNumb = mSHn;
         this.illness = ill;
@@ -29,7 +34,16 @@ public class MedicalPrescription {
     // Makes some inicialization
     public void addLine(ProductID prodID, String[] instruct, int qt)
             throws ProductAlreadyInPrescriptionException,
-            IncorrectTakingGuidelinesException {
+            IncorrectTakingGuidelinesException, IncorrectParametersException {
+        if(findPrescription(prodID)){
+            throw new ProductAlreadyInPrescriptionException("Este Producto ya esta en la prescripcion");
+        }
+        if(!isValidTakingGuideline(instruct)){
+            throw new IncorrectTakingGuidelinesException("Las pautas de administración del medicamento no son correctas");
+        }
+
+        PrescriptionLine prescriptionLine = new PrescriptionLine(prodID, createGuideLine(instruct), qt);
+        line.add(prescriptionLine);
 
     }
     public void modifyDoseInLine(ProductID prodID, float newDose)
@@ -40,4 +54,45 @@ public class MedicalPrescription {
             throws ProductNotInPrescriptionException {
 
     }
+
+    private boolean findPrescription(ProductID productID){
+        for(PrescriptionLine  prescriptionLine : line){
+            if(prescriptionLine.getProductID().equals(productID)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isValidTakingGuideline(String[] instruct){
+       if(instruct == null || instruct.length == 0){
+           return false;
+       }
+        return true;
+    }
+
+    private TakingGuideline createGuideLine (String[] instruct) throws IncorrectTakingGuidelinesException {
+
+        if(instruct == null || instruct.length != 6){
+            throw new IncorrectTakingGuidelinesException("Información de administración incompleta.");
+        }
+
+        try{
+            dayMoment moment = dayMoment.valueOf(instruct[0].trim());
+            float duration = Float.parseFloat(instruct[1].trim());
+            float dose = Float.parseFloat(instruct[2].trim());
+            float freq = Float.parseFloat(instruct[3].trim());
+            FqUnit fqUnit = FqUnit.valueOf(instruct[4].trim());
+            String instruction = instruct[5].trim();
+
+            TakingGuideline guideline = new TakingGuideline(moment,duration,dose,freq,fqUnit,instruction);
+            return guideline;
+        }catch (IllegalArgumentException | NullPointerException e){
+            throw new IncorrectTakingGuidelinesException("incorrect takingGuide line" + e.getMessage());
+        }
+    }
+
+
+
+
 }
