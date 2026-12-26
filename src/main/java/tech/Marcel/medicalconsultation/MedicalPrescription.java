@@ -47,12 +47,35 @@ public class MedicalPrescription {
 
     }
     public void modifyDoseInLine(ProductID prodID, float newDose)
-            throws ProductNotInPrescriptionException {
+            throws ProductNotInPrescriptionException, DoseMustBePositiveException {
 
+        if(newDose <= 0){
+            throw new DoseMustBePositiveException("La dosi tiene que ser mas de 0");
+        }
+
+     PrescriptionLine prescriptionLine = findPrescritptionToModify(prodID);
+        if (prescriptionLine == null) {
+            throw new ProductNotInPrescriptionException( "Este producto no está en la prescripción." );
+        }
+        prescriptionLine.getGuideline().getPosology().setDose(newDose);
     }
+
     public void removeLine(ProductID prodID)
             throws ProductNotInPrescriptionException {
+        PrescriptionLine prescriptionLine = findPrescritptionToModify(prodID);
+        if(prescriptionLine == null){
+            throw new ProductNotInPrescriptionException( "Este producto no está en la prescripción." );
+        }
+        line.remove(prescriptionLine);
+    }
 
+    private PrescriptionLine findPrescritptionToModify(ProductID productID){
+        for(PrescriptionLine prescriptionLine : line){
+            if(prescriptionLine.getProductID().equals(productID)) {
+                return prescriptionLine;
+            }
+        }
+        return null;
     }
 
     private boolean findPrescription(ProductID productID){
@@ -93,6 +116,15 @@ public class MedicalPrescription {
     }
 
 
+    public HealthCardID getCip() {
+        return cip;
+    }
 
+    public String getIllness() {
+        return illness;
+    }
 
+    public List<PrescriptionLine> getLine() {
+        return line;
+    }
 }

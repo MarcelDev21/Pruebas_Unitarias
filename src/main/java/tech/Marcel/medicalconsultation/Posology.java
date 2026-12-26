@@ -10,4 +10,28 @@ public class Posology { // A class that represents the posology of a medicine
         this.freq = f;
         this.freqUnit = u;
     } // Initializes attributes
+
+    public float getDose() {
+        return dose;
+    }
+
+    public float getFreq() {
+        return freq;
+    }
+
+    public FqUnit getFreqUnit() {
+        return freqUnit;
+    }
+
+    public void setDose(float dose) {
+        this.dose = dose;
+    }
+
+    public void setFreq(float freq) {
+        this.freq = freq;
+    }
+
+    public void setFreqUnit(FqUnit freqUnit) {
+        this.freqUnit = freqUnit;
+    }
 }
