@@ -2,7 +2,20 @@ package tech.Marcel.medicalconsultation;
 
 import tech.Marcel.data.HealthCardID;
 import tech.Marcel.data.ProductID;
+import tech.Marcel.exceptions.AnyCurrentPrescriptionException;
+import tech.Marcel.exceptions.BadMedicalAppointmentException;
+import tech.Marcel.exceptions.ConnectException;
+import tech.Marcel.exceptions.HealthCardIDException;
+import tech.Marcel.exceptions.IncorrectEndingDateException;
+import tech.Marcel.exceptions.IncorrectMedicalPrescriptionException;
+import tech.Marcel.exceptions.IncorrectTakingGuidelinesException;
+import tech.Marcel.exceptions.MedicalReportCorruptedException;
+import tech.Marcel.exceptions.ProductAlreadyInPrescriptionException;
+import tech.Marcel.exceptions.ProductNotInPrescriptionException;
+import tech.Marcel.exceptions.eSignatureException;
+import tech.Marcel.exceptions.printingException;
 
+import java.time.LocalTime;
 import java.util.Date;
 
 public class ConsultationTerminal {
@@ -13,7 +26,7 @@ public class ConsultationTerminal {
             AnyCurrentPrescriptionException {
 
     }
-    public void getLastDiagnTest() throws MedicalReportCorruptedException{
+    public void getLastDiagnTest() throws MedicalReportCorruptedException {
 
     }
     public void enterDiagnTestAssess(String assessTest) {
@@ -57,7 +70,7 @@ public class ConsultationTerminal {
             throws ConnectException, HealthCardIDException,
             AnyCurrentPrescriptionException,
             IncorrectMedicalPrescriptionException {
-
+        throw new UnsupportedOperationException("TODO: sendHistoryAndPrescription");
     }
 
     public void printMedicalPrescrip()throws printingException {

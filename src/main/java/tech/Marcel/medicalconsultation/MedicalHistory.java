@@ -1,6 +1,7 @@
 package tech.Marcel.medicalconsultation;
 
 import tech.Marcel.data.HealthCardID;
+import tech.Marcel.exceptions.IncorrectParametersException;
 
 public class MedicalHistory {
 
@@ -9,12 +10,13 @@ public class MedicalHistory {
     private String history; // the diverse annotations in the patient’s HCE
 
     public MedicalHistory (HealthCardID cip, int memberShipNum) throws IncorrectParametersException {
-
+        this.cip = cip;
     }
 
     // Makes some inicialization
-    public void addMedicalHistoryAnnotations (String annot)
-// Adds new annotations to the patient history
+    public void addMedicalHistoryAnnotations (String annot) {
+
+    } // Adds new annotations to the patient history
 
     public void setNewDoctor (int mshN){
 

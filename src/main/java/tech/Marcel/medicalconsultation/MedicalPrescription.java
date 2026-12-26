@@ -4,6 +4,10 @@ import tech.Marcel.data.DigitalSignature;
 import tech.Marcel.data.HealthCardID;
 import tech.Marcel.data.ProductID;
 import tech.Marcel.data.ePrescripCode;
+import tech.Marcel.exceptions.IncorrectParametersException;
+import tech.Marcel.exceptions.IncorrectTakingGuidelinesException;
+import tech.Marcel.exceptions.ProductAlreadyInPrescriptionException;
+import tech.Marcel.exceptions.ProductNotInPrescriptionException;
 
 import java.util.Date;
 
@@ -18,7 +22,9 @@ public class MedicalPrescription {
 
     public MedicalPrescription (HealthCardID cip, int mSHn, String ill)
             throws IncorrectParametersException {
-
+        this.cip = cip;
+        this.membShipNumb = mSHn;
+        this.illness = ill;
     }
     // Makes some inicialization
     public void addLine(ProductID prodID, String[] instruct, int qt)
