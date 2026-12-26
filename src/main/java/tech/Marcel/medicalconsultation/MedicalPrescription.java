@@ -9,6 +9,7 @@ import tech.Marcel.exceptions.*;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 public class MedicalPrescription {
     private final HealthCardID cip; // the healthcard ID of the patient
@@ -127,4 +128,22 @@ public class MedicalPrescription {
     public List<PrescriptionLine> getLine() {
         return line;
     }
+
+    public void setPrescCode(ePrescripCode prescCode) {
+        this.prescCode = prescCode;
+    }
+
+    public void setPrescDate(Date prescDate) {
+        this.prescDate = prescDate;
+    }
+
+    public void setEndDate(Date endDate) {
+        this.endDate = endDate;
+    }
+
+    public void seteSign(DigitalSignature eSign) {
+        this.eSign = eSign;
+    }
+
+
 }
