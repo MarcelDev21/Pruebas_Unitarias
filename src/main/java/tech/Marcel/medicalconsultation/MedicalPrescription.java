@@ -127,4 +127,20 @@ public class MedicalPrescription {
     public List<PrescriptionLine> getLine() {
         return line;
     }
+
+    public void setPrescCode(ePrescripCode prescCode) {
+        this.prescCode = prescCode;
+    }
+
+    public void setPrescDate(Date prescDate) {
+        this.prescDate = prescDate;
+    }
+
+    public void setEndDate(Date endDate) {
+        this.endDate = endDate;
+    }
+
+    public void seteSign(DigitalSignature eSign) {
+        this.eSign = eSign;
+    }
 }
