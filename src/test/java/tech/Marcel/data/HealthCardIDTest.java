@@ -15,5 +15,14 @@ class HealthCardIDTest {
         assertThrows(HealthCardIDException.class, () -> new HealthCardID(null));
     }
 
+    @Test
+    void shouldThrowExceptionWhenCodeHasInvalidLength() {
+        assertThrows( CipWithCaratereExceptions.class,
+                () -> new HealthCardID("123456789"));
+    }
 
+    /*@Test
+    void TestAlphaNumerucExceptions (){
+        assertThrows(AlphaNumerucExceptions.class,() -> new HealthCardID("123456789ABCDE!@"));
+    }*/
 }
