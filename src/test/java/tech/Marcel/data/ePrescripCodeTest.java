@@ -18,8 +18,8 @@ class ePrescripCodeTest {
         assertThrows(EPrescripCodeFormatException.class, () -> new ePrescripCode("ABC123"));
     }
 
-    /*@Test
+    @Test
     void shouldThrowExceptionWhenCodeIsNotAlphanumeric() {
         assertThrows(EPrescripCodeFormatException.class, () -> new ePrescripCode("ABCDE1234!"));
-    }*/
+    }
 }
