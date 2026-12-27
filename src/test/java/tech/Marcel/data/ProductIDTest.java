@@ -18,9 +18,9 @@ class ProductIDTest {
         assertThrows(ProductIDContainException.class, () -> new ProductID("123456789"));
     }
 
-    /*@Test
+    @Test
     void shouldThrowExceptionWhenCodeIsNotNumeric() {
         assertThrows(ProductIDContainException.class, () -> new ProductID(
                 "12345678901A"));
-    }*/
+    }
 }
