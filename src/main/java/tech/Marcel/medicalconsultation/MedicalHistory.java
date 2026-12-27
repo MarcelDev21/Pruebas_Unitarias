@@ -25,7 +25,7 @@ public class MedicalHistory {
 
     // Makes some inicialization
     public void addMedicalHistoryAnnotations (String annot) throws IncorrectParametersException {
-        if(annot.isBlank() || annot == null){
+        if(annot == null || annot.isBlank()){
             throw new IncorrectParametersException("la anotacion no puede ser vacia");
         }
         if (history.isEmpty()) {

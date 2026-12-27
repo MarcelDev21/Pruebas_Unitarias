@@ -109,6 +109,10 @@ public class MedicalPrescription {
             FqUnit fqUnit = FqUnit.valueOf(instruct[4].trim());
             String instruction = instruct[5].trim();
 
+            if(duration <= 0 || dose <= 0 || freq <= 0){
+                throw new IncorrectTakingGuidelinesException("La duración, la dosis y la frecuencia deben ser superiores a 0");
+            }
+
             TakingGuideline guideline = new TakingGuideline(moment,duration,dose,freq,fqUnit,instruction);
             return guideline;
         }catch (IllegalArgumentException | NullPointerException e){

@@ -59,20 +59,33 @@ public class ConsultationTerminal {
     };
     public void enterMedicineWithGuidelines(ProductID prodID, String[] instruct, int qt) throws ProductAlreadyInPrescriptionException,
             IncorrectTakingGuidelinesException, IncorrectParametersException {
+        checkEditingPrescription();
         createMedPrescriptionLine(prodID,instruct,qt);
     }
     public void modifyDoseInLine(ProductID prodID, float newDose)
             throws ProductNotInPrescriptionException, DoseMustBePositiveException {
+        checkEditingPrescription();
         medicalPrescription.modifyDoseInLine(prodID, newDose);
     }
     public void removeLine(ProductID prodID) throws
             ProductNotInPrescriptionException {
-        medicalPrescription.removeLine(prodID);
+        checkEditingPrescription();
+        boolean found = false;
+        for(PrescriptionLine line : medicalPrescription.getLine()){
+            if(line.getProductID().equals(prodID)){
+                found = true;
+            }
+        }
+        if(!found){
+            throw new ProductNotInPrescriptionException("Este producto no está en la prescripción.");
+        }
+        productId = prodID; // removed when the doctor confirms (confirmDecision)
     }
     public void confirmDecision(char y) throws ProductNotInPrescriptionException {
             if(Character.toLowerCase(y) == 'y'){
                 medicalPrescription.removeLine(productId);
             }
+            productId = null;
     }
     public void enterTreatmentEndingDate(Date date) throws
             IncorrectEndingDateException {
@@ -124,6 +137,11 @@ public class ConsultationTerminal {
         medicalReport = null;
     }
     // internal operations
+    private void checkEditingPrescription() {
+        if(!editingPrescription){
+            throw new IllegalStateException("La edición de la prescripción médica no está iniciada");
+        }
+    }
     private void createMedPrescriptionLine(ProductID prodID,
                                            String[] instruct, int qt)
             throws ProductAlreadyInPrescriptionException,
@@ -140,4 +158,16 @@ public class ConsultationTerminal {
         medicalPrescription.setEndDate(date);
     }
     // Setter methods for injecting dependences
+    public void setDigitalSignature(DigitalSignature digitalSignature) {
+        this.digitalSignature = digitalSignature;
+    }
+    public void setHealthNationalService(HealthNationalService healthNationalService) {
+        this.healthNationalService = healthNationalService;
+    }
+    public void setMedicalReportService(MedicalReportService medicalReportService) {
+        this.medicalReportService = medicalReportService;
+    }
+    public void setMedicalAppointmentsScheduling(MedicalAppointmentsScheduling medicalAppointmentsScheduling) {
+        this.medicalAppointmentsScheduling = medicalAppointmentsScheduling;
+    }
 }
