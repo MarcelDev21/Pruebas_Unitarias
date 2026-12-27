@@ -40,4 +40,88 @@ public class MedicalPrescription {
             throws ProductNotInPrescriptionException {
 
     }
+<<<<<<< Updated upstream
+=======
+
+    private PrescriptionLine findPrescritptionToModify(ProductID productID){
+        for(PrescriptionLine prescriptionLine : line){
+            if(prescriptionLine.getProductID().equals(productID)) {
+                return prescriptionLine;
+            }
+        }
+        return null;
+    }
+
+    private boolean findPrescription(ProductID productID){
+        for(PrescriptionLine  prescriptionLine : line){
+            if(prescriptionLine.getProductID().equals(productID)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isValidTakingGuideline(String[] instruct){
+       if(instruct == null || instruct.length == 0){
+           return false;
+       }
+        return true;
+    }
+
+    private TakingGuideline createGuideLine (String[] instruct) throws IncorrectTakingGuidelinesException {
+
+        if(instruct == null || instruct.length != 6){
+            throw new IncorrectTakingGuidelinesException("Información de administración incompleta.");
+        }
+
+        try{
+            dayMoment moment = dayMoment.valueOf(instruct[0].trim());
+            float duration = Float.parseFloat(instruct[1].trim());
+            float dose = Float.parseFloat(instruct[2].trim());
+            float freq = Float.parseFloat(instruct[3].trim());
+            FqUnit fqUnit = FqUnit.valueOf(instruct[4].trim());
+            String instruction = instruct[5].trim();
+
+            if(duration <= 0 || dose <= 0 || freq <= 0){
+                throw new IncorrectTakingGuidelinesException("La duración, la dosis y la frecuencia deben ser superiores a 0");
+            }
+
+            TakingGuideline guideline = new TakingGuideline(moment,duration,dose,freq,fqUnit,instruction);
+            return guideline;
+        }catch (IllegalArgumentException | NullPointerException e){
+            throw new IncorrectTakingGuidelinesException("incorrect takingGuide line" + e.getMessage());
+        }
+    }
+
+
+    public HealthCardID getCip() {
+        return cip;
+    }
+
+    public String getIllness() {
+        return illness;
+    }
+
+    public List<PrescriptionLine> getLine() {
+        return line;
+    }
+
+    public void setPrescCode(ePrescripCode prescCode) {
+        this.prescCode = prescCode;
+    }
+
+    public void setPrescDate(Date prescDate) {
+        this.prescDate = prescDate;
+    }
+
+    public void setEndDate(Date endDate) {
+        this.endDate = endDate;
+    }
+
+    public void seteSign(DigitalSignature eSign) {
+        this.eSign = eSign;
+    }
+
+
+>>>>>>> Stashed changes
 }
