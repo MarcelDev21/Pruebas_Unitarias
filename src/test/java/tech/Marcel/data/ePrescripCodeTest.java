@@ -13,12 +13,12 @@ class ePrescripCodeTest {
         assertThrows(EPrescripCodeException.class, () -> new ePrescripCode(null));
     }
 
-    /*@Test
+    @Test
     void shouldThrowExceptionWhenCodeHasInvalidLength() {
         assertThrows(EPrescripCodeFormatException.class, () -> new ePrescripCode("ABC123"));
     }
 
-    @Test
+    /*@Test
     void shouldThrowExceptionWhenCodeIsNotAlphanumeric() {
         assertThrows(EPrescripCodeFormatException.class, () -> new ePrescripCode("ABCDE1234!"));
     }*/
