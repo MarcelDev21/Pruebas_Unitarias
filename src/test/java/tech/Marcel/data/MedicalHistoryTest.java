@@ -80,4 +80,9 @@ public class MedicalHistoryTest {
     void shouldThrowExceptionWhenNewDoctorIsNotPositive() {
         assertThrows(IncorrectParametersException.class, () -> medicalHistory.setNewDoctor(0));
     }
+
+    @Test
+    void shouldThrowExceptionWhenAnnotationIsNull() {
+        assertThrows(IncorrectParametersException.class, () -> medicalHistory.addMedicalHistoryAnnotations(null));
+    }
 }
