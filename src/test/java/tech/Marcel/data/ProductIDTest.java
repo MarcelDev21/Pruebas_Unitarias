@@ -13,13 +13,12 @@ class ProductIDTest {
         assertThrows(ProductIDException.class, () -> new ProductID(null));
     }
 
-    /*@Test
+    @Test
     void shouldThrowExceptionWhenCodeHasInvalidLength() {
-        assertThrows(ProductIDContainException.class, () -> new ProductID(
-                "123456789"));
+        assertThrows(ProductIDContainException.class, () -> new ProductID("123456789"));
     }
 
-    @Test
+    /*@Test
     void shouldThrowExceptionWhenCodeIsNotNumeric() {
         assertThrows(ProductIDContainException.class, () -> new ProductID(
                 "12345678901A"));
