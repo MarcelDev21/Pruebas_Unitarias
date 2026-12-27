@@ -13,8 +13,8 @@ class DigitalSignatureTest {
         assertThrows(DigitalSignatureException.class, () -> new DigitalSignature(null));
     }
 
-    /*@Test
+    @Test
     void shouldThrowExceptionWhenSignatureIsEmpty() {
         assertThrows(DigitalEmptySignatureException.class, () -> new DigitalSignature(new byte[0]));
-    }*/
+    }
 }
